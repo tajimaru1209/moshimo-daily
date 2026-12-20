@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>もしも年表｜新聞を読んで15年を生き抜く、1日1回の投資ゲーム</title>
+<meta name="description" content="架空の未来の新聞を読み、株・半分・現金のどれで1年を過ごすか選ぶゲーム。毎日、全員に同じ未来が届きます。登録不要・無料。">
+<!-- 試し公開のため検索に載せない。正式公開時に外す -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="もしも年表｜その新聞、信じますか。">
+<meta property="og:description" content="未来の新聞を読んで15年を生き抜く、1日1回の投資ゲーム。毎日、全員に同じ未来が届きます。">
+<meta property="og:url" content="https://tajimaru1209.github.io/moshimo-daily/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--paper:#f6f3ec;--card:#fdfcf9;--ink:#16233f;--accent:#1f3a6e;--sub:#5f6779;--line:#dcdad4;--good:#2a7758;--bad:#b23e3e;--gold:#a88536;--min:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #6f9ad8;outline-offset:2px}
+h1,h2,.min{font-family:var(--min);font-weight:700}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 8px}
+h1{font-size:20px;margin:0}
+header span{font-size:14px;color:var(--sub)}
+.big{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:700 18px var(--min);margin:12px 0}
+.ghost{display:block;width:100%;min-height:48px;border:1px solid var(--accent);border-radius:12px;background:none;color:var(--accent);font-weight:600;margin:10px 0}
+/* はじめの画面 */
+.lead{font:700 clamp(30px,9vw,42px)/1.35 var(--min);margin:24px 0 14px}
+.rule{border:0;border-top:5px double var(--ink);margin:0 0 14px}
+.how{padding:0;list-style:none;margin:0 0 8px}
+.how li{padding:10px 0;border-bottom:1px solid var(--line)}
+/* ゲーム */
+.money{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.money b{font-size:34px;line-height:1.2}
+.money small{display:block;color:var(--sub);font-size:13px}
+.last{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;padding:6px 12px;margin:6px 0 8px;background:#ece8de;font-size:15px}
+.last b{font-size:20px;white-space:nowrap}
+.last.up{background:#e0eee7}.last.down{background:#f7e3e1}
+.up b{color:var(--good)}.down b{color:var(--bad)}
+.paper{background:var(--card);border:1px solid var(--line);border-top:5px double var(--ink);padding:12px 18px 18px;min-height:196px;margin:8px 0 12px;box-shadow:0 2px 10px #16233f14}
+.paper .date{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);border-bottom:1px solid var(--ink);padding-bottom:5px}
+.paper h2{font-size:clamp(23px,6.6vw,29px);line-height:1.4;margin:14px 0 6px;word-break:auto-phrase;line-break:strict}
+.paper p{margin:0;font-family:var(--min)}
+.ask{text-align:center;font-weight:600;margin:0 0 6px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choices button{min-height:74px;border-radius:12px;border:2px solid var(--accent);background:var(--card);font-weight:700;font-size:18px;line-height:1.35;padding:6px 2px}
+.choices button:first-child{background:var(--accent);color:#fff}
+.choices button:last-child{border-color:var(--gold)}
+.choices small{display:block;font-size:12px;font-weight:500}
+@media(hover:hover){.choices button:hover,.big:hover{filter:brightness(1.08)}}
+.paper.in{animation:in .28s ease-out}.last.in{animation:pop .3s ease-out}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+@keyframes pop{from{transform:scale(.94);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.in{animation:none!important}}
+svg{display:block;width:100%;height:auto}
+/* 結果 */
+.end{font-size:clamp(40px,12vw,54px);line-height:1.2;margin:0}
+.end-sub{margin:2px 0 14px}
+.title{display:inline-block;background:var(--ink);color:#fff;padding:3px 14px;font:700 18px/1.7 var(--min)}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:12px 0}
+.grid span{aspect-ratio:1;min-width:0;min-height:0;line-height:1;border-radius:3px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.m0{background:var(--good)}.m1{background:#8a6a1f}.m2{background:var(--bad)}
+.key{display:flex;gap:16px;font-size:13px;color:var(--sub);flex-wrap:wrap}
+.key i{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}
+section h2{font-size:19px;border-left:3px solid var(--gold);padding-left:9px;line-height:1.3;margin:30px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--sub);font-weight:500}
+td:nth-child(3),th:nth-child(3){text-align:right;white-space:nowrap}
+td:nth-child(4),th:nth-child(4){text-align:center;white-space:nowrap}
+td small{color:var(--sub);display:block;line-height:1.5}
+.g{color:var(--good);font-weight:700}.b{color:var(--bad);font-weight:700}
+.ad{border:1px dashed #aaa490;border-radius:8px;min-height:120px;display:grid;place-items:center;color:var(--sub);font-size:13px;margin:22px 0}
+.msg{text-align:center;min-height:1.7em;font-size:14px;margin:0}
+.next{text-align:center;margin:22px 0 6px}
+footer{font-size:12px;color:var(--sub);padding:18px 0 40px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>もしも年表</h1><span id="no"></span></header>
+
+<main>
+<div id="home">
+<p class="lead">その新聞、<br>信じますか。</p>
+<hr class="rule">
+<ul class="how">
+<li>1,000万円を持って、2027年からの15年を過ごします。</li>
+<li>年始の新聞を読み、その年を<strong>株・半分・現金</strong>のどれで過ごすか選びます。</li>
+<li>新聞の前触れは、当たることも外れることもあります。</li>
+</ul>
+<button class="big" id="start">今日の未来を始める</button>
+<p class="msg">毎日0時に、全員に同じ未来が届きます</p>
+</div>
+
+<div id="game" hidden>
+<div class="money"><div><small>いまの資産</small><b id="asset"></b></div><small id="left"></small></div>
+<div id="chart"></div>
+<div class="last" id="last" role="status"></div>
+<div class="paper" id="paper"><div class="date"><span id="date"></span><span>もしも新聞</span></div><h2 id="head" tabindex="-1"></h2><p id="sub"></p></div>
+<p class="ask" id="ask"></p>
+<div class="choices" id="choices">
+<button type="button" data-c="0">株<small>全額を株に</small></button>
+<button type="button" data-c="1">半分<small>株と現金</small></button>
+<button type="button" data-c="2">現金<small>増減なし</small></button>
+</div>
+</div>
+
+<div id="result" hidden>
+<p style="margin:12px 0 0" id="rlabel"></p>
+<p class="end min" id="final"></p>
+<p class="end-sub" id="rankT"></p>
+<span class="title" id="title"></span>
+<div class="grid" id="grid" role="img"></div>
+<div id="rchart"></div>
+<div class="key"><span><i style="background:var(--accent)"></i>あなた</span><span><i style="background:var(--gold)"></i>ずっと株 <span id="hold"></span></span></div>
+<button class="big" id="share">結果を画像でシェア</button>
+<button class="ghost" id="copy">文字でコピー</button>
+<p class="msg" id="msg" role="status"></p>
+<!-- 広告枠：AdSenseの審査後にここへ入れる -->
+<section><h2>新聞の答え合わせ</h2><table><thead><tr><th>年</th><th>新聞と、起きたこと</th><th>株価</th><th>選択</th></tr></thead><tbody id="rows"></tbody></table></section>
+<p class="next" id="next"></p>
+<button class="ghost" id="again">別の未来で練習する</button>
+</div>
+</main>
+<footer>登場する出来事と値動きは、すべて架空です。実際の投資の成績を示すものではなく、投資をすすめるものでもありません。記録はこの端末の中だけに保存します。</footer>
+</div>
+
+<script id="engine">
+// もしも年表 Web版：1日分の未来を作る。画面には触らない
+(function(root){
+const YEARS = 15, START = 1000, FIRST = 2027; // 万円
+const POS = [1, .5, 0]; // 株・半分・現金
+const KINDS = {
+  crisis:  {name:'世界金融危機',     e:[-.40,.10,.08], p:.040},
+  shock:   {name:'株価の急落',       e:[-.22,.08],     p:.070},
+  rate:    {name:'急な金利上昇',     e:[-.14,-.04],    p:.050},
+  resource:{name:'資源の高騰',       e:[-.15,-.03,.06],p:.050},
+  slump:   {name:'長い停滞',         e:[-.08,-.06,-.05,-.04], p:.025},
+  tech:    {name:'技術革新ブーム',   e:[.18,.12,.05],  p:.065},
+  easing:  {name:'金融緩和の相場',   e:[.12,.06],      p:.060},
+  bubble:  {name:'バブル',           e:[.25,.15,-.35], p:.055},
+  boom:    {name:'好景気',           e:[.08,.05],      p:.070},
+};
+// 年始の新聞。前触れは外れることもある
+const OMEN = {
+  crisis:  [['大手銀行、決算発表を延期','「確認に時間がかかっている」と説明'],['銀行同士の貸し借りに異変','夜の金利がじわり上がる']],
+  shock:   [['株価指数、史上最高値で年越し','「売る理由が見当たらない」と専門家'],['証券口座の開設が過去最多','開設した人の半分が「友人のすすめ」']],
+  rate:    [['物価高、止まらず','中央銀行の総裁「必要なら動く」'],['住宅ローンの相談が急増','「今のうちに固定で」の声']],
+  resource:[['産油国の会議、決裂','次の日程は決まらず'],['貨物船の運賃が3倍に','「春には落ち着く」との見方も']],
+  slump:   [['新しい工場の計画、相次ぎ見送り','「いまは様子を見たい」'],['街の貸店舗、10年ぶりの多さ','シャッターに「テナント募集」']],
+  tech:    [['無名の会社の新技術に注文が殺到','工場は3年先まで予約でいっぱい'],['大学の研究室に企業の列','「中身はまだ言えない」と教授']],
+  easing:  [['中央銀行、会合を前倒し','市場は利下げを期待'],['政府、大型の経済対策を検討','規模は「過去にない」と関係者']],
+  bubble:  [['土曜の投資セミナーに長い列','会場の外まで人があふれる'],['マンションの抽選、倍率500倍','「買えば上がる」と並ぶ人たち']],
+  boom:    [['人手不足、過去最大','時給の上がり方も記録的'],['年末の百貨店、久しぶりのにぎわい','高い品から売れていく']],
+};
+const BAD = ['crisis','shock','rate','resource','slump'], GOOD = ['tech','easing','bubble','boom'];
+const CALM = [['今年の漢字は「平」に','選んだ理由は「特に何もなかったから」'],['全国で初日の出','海岸は朝から家族連れ'],['冬の味覚、今年は豊漁','食卓の値段も手ごろに'],
+  ['動物園のペンギン、行進が人気','整理券は朝のうちに終了'],['新しい駅弁が勢ぞろい','一番人気は「全部のせ」'],['箱根で温泉まんじゅう完売','「来年は倍つくる」と店主'],
+  ['国内旅行の予約が好調','近場でのんびりが流行'],['図書館の貸し出しが過去最多','人気は長編の推理小説'],['商店街の福引き、1等は自転車','当たったのは店主の妻'],['天気は全国的に晴れ','洗濯物がよく乾く年明けに']];
+const AFTER = {
+  high:  [['株高、まだ続くのか','本屋の棚が投資の本で埋まる'],['「今年も上がる」9割','街角で100人に聞いた']],
+  low:   [['株の話をする人、いなくなる','「もう見たくない」と投資歴10年の男性'],['証券会社の窓口、閑古鳥','店員「電話も鳴りません」']],
+  grind: [['重い空気、年をまたぐ','「いつまで続くのか」と商店主'],['財布のひも、固いまま','安い店に長い列']],
+  warm:  [['景気のよさ、地方にも届く','「忙しくて正月どころではない」'],['給料の上昇、2年続く','外食の予約が取りにくく']],
+};
+const AFTER_OF = {crisis:'low',shock:'low',rate:'grind',resource:'grind',slump:'grind',tech:'high',bubble:'high',easing:'warm',boom:'warm'};
+
+function rng(seed){
+  let a = seed>>>0;
+  return () => { a=(a+0x6D2B79F5)|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function build(seed){
+  const R = rng(seed), pick = a => a[Math.floor(R()*a.length)];
+  const gauss = () => Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());
+  const eff = Array(YEARS).fill(0), own = Array(YEARS).fill(null), tail = Array(YEARS).fill(null);
+  for (let y=0;y<YEARS;y++){
+    // 3年続く上げ相場の途中には別の出来事を重ねない
+    const busy = tail[y]==='tech' || tail[y]==='bubble';
+    const u = R(); let acc = 0;
+    if (!busy) for (const k in KINDS){
+      acc += KINDS[k].p;
+      if (u<acc){
+        own[y]=k;
+        KINDS[k].e.forEach((v,i)=>{ if(y+i<YEARS){ eff[y+i]+=v; if(i) tail[y+i]=k; } });
+        break;
+      }
+    }
+  }
+  const used = new Set();
+  const fresh = list => { const c=list.filter(n=>!used.has(n[0])); const n=pick(c.length?c:list); used.add(n[0]); return n; };
+  const years = eff.map((e,y)=>{
+    const g = gauss();
+    const r = Math.round(Math.max(-.6, .04+e+.07*g*(Math.abs(e)>.001?.35:1))*1000)/1000;
+    let news, omen = null; const u = R();
+    if (own[y]) { if (u<.58){ omen=own[y]; news=fresh(OMEN[omen]); } else news=fresh(CALM); }
+    else if (tail[y]) news = fresh(AFTER[AFTER_OF[tail[y]]]);
+    else if (u<.40){ omen=pick(BAD); news=fresh(OMEN[omen]); }
+    else if (u<.55){ omen=pick(GOOD); news=fresh(OMEN[omen]); }
+    else news = fresh(CALM);
+    const burst = !own[y] && tail[y]==='bubble' && e<0;
+    const label = own[y] ? KINDS[own[y]].name : burst ? 'バブル崩壊' : tail[y] ? KINDS[tail[y]].name+'の余波' : '平穏な年';
+    return {year:FIRST+y, r, news, label, event:!!own[y]||burst, kind:own[y], tail:tail[y], omen};
+  });
+  return years;
+}
+// 山も谷もある日だけを採用する
+function future(seed){
+  for (let i=0;;i++){
+    const ys = build(Math.imul(seed+1,2654435761)+i*7919);
+    const n = ys.filter(y=>y.event).length;
+    if (n>=5 && n<=9 && ys.some(y=>y.r<=-.15) && ys.some(y=>y.r>=.15)) return ys;
+  }
+}
+// choices: 0=株 1=半分 2=現金
+function play(ys, choices){
+  const a=[START];
+  choices.forEach((c,i)=>a.push(a[i]*(1+ys[i].r*POS[c])));
+  return a;
+}
+const mark = (r,c) => c===1 || r===0 ? 1 : (r>0)===(c===0) ? 0 : 2; // 0=当たり 1=半分 2=外れ
+function crowd(ys, seed){
+  const R = rng(seed^0x5bd1e995), out=[];
+  for (let i=0;i<1000;i++) out.push(play(ys, ys.map(()=>Math.floor(R()*3)))[YEARS]);
+  return out;
+}
+const rank = (final, list) => 1+list.filter(v=>v>final+1e-9).length;
+const dayNo = now => Math.max(1, Math.floor((now+9*3600e3)/864e5) - Date.UTC(2026,11,20)/864e5 + 1);
+root.Moshimo = {YEARS,START,FIRST,OMEN,CALM,AFTER,BAD,GOOD,future,play,mark,crowd,rank,dayNo,rng};
+})(typeof window==='undefined'?module.exports:window);
+</script>
+<script>
+const M = Moshimo, $ = id => document.getElementById(id);
+const NAMES = ['株','半分','現金'], MARKS = ['○','△','×'], SQ = ['🟩','🟨','🟥'];
+const man = v => Math.round(v).toLocaleString('ja-JP')+'万円';
+const pct = r => (r>0?'+':r<0?'−':'±')+Math.abs(r*100).toFixed(1)+'%';
+const db = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('moshimo-'+k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem('moshimo-'+k,JSON.stringify(v)); }catch(e){} },
+};
+let day, daily, seed, ys, picks, busy=false;
+
+function open(isDaily, s){
+  daily = isDaily; seed = s; ys = M.future(s); picks = [];
+  if (daily){ const d = db.get('day'); if (d && d.day===day && Array.isArray(d.picks) && d.picks.every(c=>c===0||c===1||c===2)) picks = d.picks.slice(0,M.YEARS); }
+  label();
+}
+function label(){ $('no').textContent = daily ? `第${day}回` : '練習'; }
+function view(id){ for (const v of ['home','game','result']) $(v).hidden = v!==id; scrollTo(0,0); }
+
+// 資産の線。maxYears まで横軸を固定し、伸びていく様子を見せる
+function chart(lines, h){
+  const W=520, H=h, L=4, R=8, T=12, B=20, all=lines.flatMap(l=>l.v);
+  const hi=Math.max(1300,...all)*1.04, lo=Math.min(800,...all)*.94;
+  const X=i=>L+(W-L-R)*i/M.YEARS, Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  let o=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="${L}" x2="${W-R}" y1="${Y(1000)}" y2="${Y(1000)}" stroke="#c9c5b8"/>`;
+  for (const i of [0,5,10,15]) o+=`<text x="${X(i)}" y="${H-3}" font-size="14" fill="#5f6779" text-anchor="${i===0?'start':i===15?'end':'middle'}">${M.FIRST+i-(i?1:0)}${i?'':'年'}</text>`;
+  for (const l of lines){
+    o+=`<polyline fill="none" stroke="${l.c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${l.v.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+    const i=l.v.length-1; o+=`<circle cx="${X(i)}" cy="${Y(l.v[i])}" r="6" fill="${l.c}" stroke="#f6f3ec" stroke-width="2"/>`;
+  }
+  return o+'</svg>';
+}
+function animate(el){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
+
+function turn(){
+  const i=picks.length, a=M.play(ys,picks);
+  if (i>=M.YEARS) return finish();
+  view('game');
+  const y=ys[i];
+  $('asset').textContent=man(a[i]); $('left').textContent=`残り${M.YEARS-i}年`;
+  $('chart').innerHTML=chart([{v:a,c:'#1f3a6e'}],150);
+  const L=$('last');
+  if (i){
+    const p=ys[i-1], d=a[i]-a[i-1];
+    L.className='last '+(p.r>0?'up':p.r<0?'down':'');
+    L.innerHTML=`<span>${p.year}年の株価<br>${p.label}</span><span style="text-align:right"><b>${pct(p.r)}</b><br>${NAMES[picks[i-1]]}で ${Math.round(d)===0?'±0万円':(d>0?'+':'−')+man(Math.abs(d))}</span>`;
+    animate(L);
+  } else { L.className='last'; L.textContent='1年目の新聞が届きました'; }
+  $('date').textContent=`${y.year}年 1月1日`; $('head').textContent=y.news[0]; $('sub').textContent=y.news[1];
+  $('ask').textContent=`${y.year}年をどう過ごす？`;
+  animate($('paper'));
+}
+$('choices').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||busy) return;
+  busy=true; setTimeout(()=>busy=false,260); // 連打で次の年まで選んでしまうのを防ぐ
+  picks.push(+b.dataset.c);
+  if (daily){
+    db.set('day',{day,picks});
+    if (picks.length===M.YEARS){ const s=db.get('streak')||{last:0,n:0}; if(s.last!==day) db.set('streak',{last:day,n:s.last===day-1?s.n+1:1}); }
+  }
+  turn();
+});
+
+let R;
+function score(){
+  const a=M.play(ys,picks), hold=M.play(ys,ys.map(()=>0)), fin=a[M.YEARS];
+  const rank=M.rank(fin,M.crowd(ys,seed));
+  const title = rank<=10?'未来から来た人' : rank<=100?'新聞の裏を読む人' : rank<=300?'冷静な人' : rank<=700?'ふつうの人' : picks.filter(c=>c===2).length>=8?'慎重すぎた人' : rank<=950?'新聞に踊らされた人' : '見事な逆張りの人';
+  return {a,hold,fin,rank,title,marks:ys.map((y,i)=>M.mark(y.r,picks[i]))};
+}
+function finish(){
+  R=score(); view('result');
+  $('rlabel').textContent=daily?`第${day}回の15年後`:'練習の15年後';
+  $('final').textContent=man(R.fin);
+  $('rankT').textContent=`でたらめに選んだ1,000人と比べて ${R.rank}位`;
+  $('title').textContent=R.title;
+  $('grid').innerHTML=R.marks.map(m=>`<span class="m${m}">${MARKS[m]}</span>`).join('');
+  $('grid').setAttribute('aria-label',`15年のうち当たり${R.marks.filter(m=>m===0).length}、半分${R.marks.filter(m=>m===1).length}、外れ${R.marks.filter(m=>m===2).length}`);
+  $('rchart').innerHTML=chart([{v:R.hold,c:'#a88536'},{v:R.a,c:'#1f3a6e'}],210);
+  $('hold').textContent=man(R.hold[M.YEARS]);
+  $('rows').innerHTML=ys.map((y,i)=>`<tr><td>${y.year}</td><td>${y.news[0]}<small>${y.omen&&M.BAD.includes(y.omen)===(y.r>0)?'前触れは外れ：':''}${y.label}</small></td><td class="${y.r>0?'g':y.r<0?'b':''}">${pct(y.r)}</td><td>${NAMES[picks[i]]} ${MARKS[R.marks[i]]}</td></tr>`).join('');
+  $('msg').textContent=''; tick();
+}
+function shareText(){
+  const rows=[0,5,10].map(i=>R.marks.slice(i,i+5).map(m=>SQ[m]).join('')).join('\n');
+  const url=location.protocol==='https:'?'\n'+location.origin+location.pathname:'';
+  return `もしも年表 ${daily?`第${day}回`:'練習'}\n1,000万円 → ${man(R.fin)}\nでたらめな1,000人と比べて ${R.rank}位「${R.title}」\n${rows}\n#もしも年表${url}`;
+}
+function drawCard(){
+  const c=document.createElement('canvas'); c.width=1080; c.height=1080; const x=c.getContext('2d');
+  const F=(w,s,m)=>{ x.font=`${w} ${s}px ${m?'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif':'-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif'}`; };
+  const T=(t,px,py,col,al)=>{ x.fillStyle=col; x.textAlign=al||'left'; x.fillText(t,px,py); };
+  x.fillStyle='#f6f3ec'; x.fillRect(0,0,1080,1080);
+  F(700,50,1); T('もしも年表',80,122,'#16233f'); F(500,34); T(daily?`第${day}回`:'練習',1000,122,'#5f6779','right');
+  x.fillStyle='#16233f'; x.fillRect(80,152,920,6); x.fillRect(80,164,920,2);
+  F(500,34); T('1,000万円が15年後に',80,238,'#5f6779');
+  F(700,124,1); let s=124; while(x.measureText(man(R.fin)).width>920){ s-=4; F(700,s,1); } T(man(R.fin),76,366,'#16233f');
+  F(600,38); T(`でたらめな1,000人と比べて ${R.rank}位`,80,440,'#16233f');
+  F(700,40,1); const w=x.measureText(R.title).width+56; x.fillStyle='#16233f'; x.fillRect(80,474,w,70); T(R.title,108,523,'#fff');
+  const all=[...R.a,...R.hold], hi=Math.max(1300,...all)*1.04, lo=Math.min(800,...all)*.94, X=i=>90+900*i/15, Y=v=>590+290*(1-(v-lo)/(hi-lo));
+  x.fillStyle='#c9c5b8'; x.fillRect(80,Y(1000),920,2);
+  for (const [v,col] of [[R.hold,'#a88536'],[R.a,'#1f3a6e']]){ x.strokeStyle=col; x.lineWidth=7; x.lineJoin=x.lineCap='round'; x.beginPath(); v.forEach((q,i)=>i?x.lineTo(X(i),Y(q)):x.moveTo(X(i),Y(q))); x.stroke(); x.fillStyle=col; x.beginPath(); x.arc(X(15),Y(v[15]),12,0,7); x.fill(); }
+  F(600,26); x.fillStyle='#1f3a6e'; x.fillRect(80,911,34,7); T('あなた',124,924,'#16233f'); x.fillStyle='#a88536'; x.fillRect(240,911,34,7); T(`ずっと株 ${man(R.hold[15])}`,284,924,'#16233f');
+  R.marks.forEach((m,i)=>{ const px=80+i*61.8; x.fillStyle=['#2a7758','#8a6a1f','#b23e3e'][m]; x.fillRect(px,956,54,54); F(700,32); T(MARKS[m],px+27,995,'#fff','center'); });
+  return c;
+}
+const blobOf = c => new Promise(r=>c.toBlob(r,'image/png'));
+$('share').addEventListener('click',async()=>{
+  const blob=await blobOf(drawCard()); if(!blob){ $('msg').textContent='画像を作れませんでした。文字でコピーをお使いください。'; return; }
+  const file=new File([blob],'moshimo-nenpyo.png',{type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],text:shareText()}); return; }catch(e){ if(e.name==='AbortError') return; }
+  }
+  const u=URL.createObjectURL(blob), a=document.createElement('a'); a.href=u; a.download=file.name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),5000);
+  $('msg').textContent='画像を保存しました';
+});
+$('copy').addEventListener('click',async()=>{
+  try{ await navigator.clipboard.writeText(shareText()); $('msg').textContent='コピーしました'; }
+  catch(e){
+    const t=document.createElement('textarea'); t.value=shareText(); document.body.append(t); t.select();
+    const ok=document.execCommand('copy'); t.remove(); $('msg').textContent=ok?'コピーしました':'コピーできませんでした';
+  }
+});
+$('again').addEventListener('click',()=>{ open(false,1e6+Math.floor(Math.random()*1e9)); turn(); });
+$('start').addEventListener('click',()=>{ roll(); turn(); });
+function roll(){ const d=M.dayNo(Date.now()); if(d!==day){ day=d; open(true,day); home(); } }
+function home(){
+  const s=db.get('streak');
+  $('start').textContent = picks.length ? '続きから始める' : '今日の未来を始める';
+  if (s && s.last>=day-1 && s.n>1) $('no').textContent=`第${day}回・${s.n}日連続`;
+}
+function tick(){
+  if ($('result').hidden) return;
+  if (M.dayNo(Date.now())!==day){ $('next').innerHTML='新しい未来が届きました <button class="big" onclick="location.reload()">今日の未来へ</button>'; return; }
+  const left=Math.floor((864e5-(Date.now()+9*36e5)%864e5)/6e4);
+  $('next').textContent=`次の未来まで あと${Math.floor(left/60)}時間${left%60}分`;
+}
+setInterval(tick,30000);
+day=M.dayNo(Date.now()); open(true,day);
+if (picks.length===M.YEARS) finish(); else home();
+</script>
+</body>
+</html>
